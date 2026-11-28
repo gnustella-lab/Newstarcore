@@ -1,0 +1,14 @@
+# Screenshots and audit runs go stale the moment a colour, a word or a size changes: they are generated
+# (by the consistency run) and read in place, never committed as evidence.
+/shots/
+/.taste-skill/chrome-shoot/
+/.taste-skill/chrome-check/
+/.taste-skill/consistency/
+/.taste-skill/build.json
+/.commandcode/
+
+# local tooling and OS noise
+/.audit-tmp/
+node_modules/
+.DS_Store
+Thumbs.db
