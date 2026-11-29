@@ -1,24 +1,23 @@
 # Publicar a página
 
-A página está pronta para publicar. Antes de pôr no ar, **uma coisa falta, e só a pessoa dona do domínio pode fazer**:
-o domínio. Sem ele, o link compartilhado no WhatsApp, no X e no LinkedIn **não mostra a prévia**.
+A página está pronta para publicar. O código já aponta para o domínio `stella404.tech`; falta registrar o
+domínio e configurar o DNS no registrador.
 
-## O que falta (precisa do domínio)
+## Domínio (código já configurado)
 
 No `index.html`, no `<head>`:
 
-1. **`og:image` e `twitter:image`** — estão como `share.jpg` (caminho relativo). O Open Graph exige URL
-   **absoluta**; hoje, troque pelos endereços completos:
-   ```html
-   <meta property="og:image" content="https://EXEMPLO.com/share.jpg">
-   <meta name="twitter:image" content="https://EXEMPLO.com/share.jpg">
-   ```
-   A imagem é 1440×900 (o mínimo recomendado pelo Facebook é 600×315; o formato de card grande pede
-   ~1.91:1). Deixe os `width`/`height` em 1440/900 — eles já batem com o arquivo.
-2. **`canonical` e `og:url`** — há duas linhas de exemplo comentadas logo depois do script do tema.
-   Com a página publicada em um endereço só, troque `[dominio]` e descomente as duas. Se a mesma página
-   também for servida em um subcaminho (ex.: `/stella/`) ou em outro host, **o canonical é o que evita
-   que o buscador indexe cópias**: não deixe mais de uma versão pública no ar.
+1. **`og:image` e `twitter:image`** — já estão como URLs absolutas
+   (`https://stella404.tech/share.jpg`). O Open Graph exige URL absoluta; a imagem é 1440×900 e os
+   `width`/`height` batem com o arquivo.
+2. **`canonical` e `og:url`** — já apontam para `https://stella404.tech/`. O canonical evita que o
+   buscador indexe cópias caso a página também responda em outro host ou subcaminho.
+3. **DNS** — no registrador, para o domínio apex:
+   - `A` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `AAAA` (opcional) → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - `www` → `CNAME gnustella-lab.github.io`
+4. **HTTPS** — depois que o DNS propagar, ative *Enforce HTTPS* em **Settings → Pages** (o certificado
+   é emitido automaticamente depois que o domínio resolve para o GitHub Pages).
 
 ## O que já está pronto (não muda no deploy)
 
@@ -53,5 +52,6 @@ No `index.html`, no `<head>`:
 
 Página estática de um só arquivo de entrada (`index.html`) + `styles.css` + `assets/`. Serve em
 qualquer host estático (GitHub Pages, Netlify, Cloudflare Pages). Não há backend, formulário nem analytics.
-Se o host for o `gnustella-lab.github.io`, é o mesmo endereço do GitHub e o `canonical` fica
-`https://gnustella-lab.github.io/` enquanto o domínio próprio não chega.
+Se o host for o GitHub Pages, o endereço `gnustella-lab.github.io/Newstarcore/` redireciona para o
+domínio próprio `stella404.tech`, e o `canonical` já aponta para o endereço final. Enquanto o DNS do
+domínio não existir, o site fica inacessível — registre o domínio e configure os registros acima.
