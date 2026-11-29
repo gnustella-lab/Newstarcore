@@ -38,6 +38,10 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+      # The artifact API can take a few seconds to list a freshly finalized
+      # artifact; deploy-pages otherwise fails with "No artifacts named github-pages".
+      - name: Wait for artifact registration
+        run: sleep 10
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
