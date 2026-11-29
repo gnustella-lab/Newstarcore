@@ -1,9 +1,9 @@
 # Publicar a página
 
-A página está pronta para publicar. O código já aponta para o domínio `stella404.tech`; falta registrar o
-domínio e configurar o DNS no registrador.
+A página está publicada em **https://stella404.tech/**. O domínio está registrado (InterNetX/Radix), o DNS
+aponta para o GitHub Pages e o HTTPS está ativo com *Enforce HTTPS*.
 
-## Domínio (código já configurado)
+## Domínio (configurado)
 
 No `index.html`, no `<head>`:
 
@@ -12,12 +12,10 @@ No `index.html`, no `<head>`:
    `width`/`height` batem com o arquivo.
 2. **`canonical` e `og:url`** — já apontam para `https://stella404.tech/`. O canonical evita que o
    buscador indexe cópias caso a página também responda em outro host ou subcaminho.
-3. **DNS** — no registrador, para o domínio apex:
-   - `A` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `AAAA` (opcional) → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `www` → `CNAME gnustella-lab.github.io`
-4. **HTTPS** — depois que o DNS propagar, ative *Enforce HTTPS* em **Settings → Pages** (o certificado
-   é emitido automaticamente depois que o domínio resolve para o GitHub Pages).
+3. **DNS** — configurado no registrador (`dns.host`): apex com os quatro `A` do GitHub Pages e `www` com
+   `CNAME` para `gnustella-lab.github.io`.
+4. **HTTPS** — certificado Let's Encrypt emitido para `stella404.tech` e `www.stella404.tech`;
+   *Enforce HTTPS* ativo (HTTP responde 301 para HTTPS).
 
 ## O que já está pronto (não muda no deploy)
 
@@ -52,6 +50,6 @@ No `index.html`, no `<head>`:
 
 Página estática de um só arquivo de entrada (`index.html`) + `styles.css` + `assets/`. Serve em
 qualquer host estático (GitHub Pages, Netlify, Cloudflare Pages). Não há backend, formulário nem analytics.
-Se o host for o GitHub Pages, o endereço `gnustella-lab.github.io/Newstarcore/` redireciona para o
-domínio próprio `stella404.tech`, e o `canonical` já aponta para o endereço final. Enquanto o DNS do
-domínio não existir, o site fica inacessível — registre o domínio e configure os registros acima.
+O GitHub Pages está configurado com o domínio próprio `stella404.tech`; o endereço
+`gnustella-lab.github.io/Newstarcore/` redireciona para ele. O `canonical` aponta para o endereço final e o
+HTTPS está ativo.
