@@ -33,6 +33,16 @@ No `index.html`, no `<head>`:
   390, 414, 820 e 1440), com anel de foco visível e sem quebrar a barra.
 - **`share.jpg`** — não é uma cópia de tile: é a captura da primeira tela real (hero), 1440×900, e o
   `og:image:alt` descreve o que ela mostra.
+- **Liquid Glass** — o material dos controles está em `assets/liquid-glass.css` (CSS puro, com fallback
+  opaco quando não há `backdrop-filter`). Os botões usam vidro colorido translúcido: preenchimento
+  tingido com o verde da marca, um brilho na borda e uma transparência maior no tema escuro, mantendo
+  o contraste do rótulo. A lente do hero é progressiva: `assets/glass/` usa WebGPU e só
+   aparece em telas ≥ 640px com WebGPU, sem Save-Data e sem modo de alto contraste; em qualquer outro caso
+   a página fica exatamente como antes. O shader foi adaptado de
+   [arya3d/liquid-glass-webgpu](https://github.com/arya3d/liquid-glass-webgpu) (MIT; aviso em
+   `assets/glass/LICENSE.txt`). A captura do hero usa `assets/vendor/html2canvas-pro.min.js` (MIT; aviso em
+   `assets/vendor/html2canvas-pro.LICENSE.txt`), servido pelo próprio site: nenhuma requisição a CDN ou a
+   terceiros, e o arquivo só é baixado quando a lente realmente vai aparecer.
 
 ## O que convém rodar antes de publicar
 
